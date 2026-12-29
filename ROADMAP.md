@@ -223,7 +223,7 @@
 
 **Hub 与生成**
 
-- [ ] `34-huggingface_hub`：Hub 下载、上传与版本管理
+- [x] `34-huggingface_hub`：Hub 下载、上传与版本管理
 - [ ] `37-chat_template`：对话模板
 - [ ] `38-generation_and_streaming`：解码策略与流式输出
 - [ ] `40-tool_use_and_agents`：工具调用与智能体
@@ -244,8 +244,8 @@
 
 ### 📈 Phase 2：P1 进阶章节（8 个 ⭐⭐）
 
-- [ ] `35-custom_tokenizer`：训练自定义分词器
-- [ ] `36-trainer_advanced`：Trainer 高级定制
+- [x] `35-custom_tokenizer`：训练自定义分词器
+- [x] `36-trainer_advanced`：Trainer 高级定制
 - [ ] `39-inference_optimization`：推理优化
 - [ ] `44-llm_evaluation`：大模型评测
 - [ ] `46-fsdp2_and_parallelism`：FSDP2 与多卡并行
