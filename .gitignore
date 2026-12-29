@@ -16,11 +16,12 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 
-# ---------- 虚拟环境 ----------
+# ---------- 虚拟环境与前端依赖 ----------
 .venv/
 venv/
 env/
 .python-version
+node_modules/
 
 # ---------- Jupyter ----------
 .ipynb_checkpoints/

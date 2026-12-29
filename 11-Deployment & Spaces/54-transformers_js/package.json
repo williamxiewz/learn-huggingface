@@ -1,0 +1,19 @@
+{
+  "name": "learn-huggingface-transformers-js",
+  "version": "1.0.0",
+  "description": "第 54 章：用 Transformers.js 在浏览器和 Node.js 中运行模型",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node node_demo.mjs",
+    "test": "node node_demo.mjs --self-test",
+    "web": "python3 -m http.server 8000 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.0"
+  }
+}

@@ -239,8 +239,8 @@
 
 - [x] `47-vision_and_audio`：视觉与语音
 - [x] `48-vlm_multimodal`：视觉语言模型
-- [ ] `51-hf_spaces`：Spaces 部署
-- [ ] `52-inference_api`：推理 API
+- [x] `51-hf_spaces`：Spaces 部署
+- [x] `52-inference_api`：推理 API
 
 ### 📈 Phase 2：P1 进阶章节（8 个 ⭐⭐）
 
@@ -251,7 +251,7 @@
 - [x] `46-fsdp2_and_parallelism`：FSDP2 与多卡并行
 - [x] `49-diffusers_basics`：扩散模型推理
 - [x] `50-diffusers_lora`：扩散模型 LoRA 微调
-- [ ] `53-serving_and_vllm`：模型服务化
+- [x] `53-serving_and_vllm`：模型服务化
 
 ### 🔄 Phase 3：旧章节升级与可选扩展
 
@@ -270,7 +270,7 @@
 
 **可选扩展（3 个 ⭐）**
 
-- [ ] `54-transformers_js`：浏览器端推理
+- [x] `54-transformers_js`：浏览器端推理
 - [ ] `Others/02-autotrain`：零代码微调（动工前重新评估）
 - [ ] `Others/03-lerobot_intro`：机器人入门
 

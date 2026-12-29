@@ -1,0 +1,8 @@
+# 版本必须与 README.md 中的 sdk_version 一致；mcp 扩展用于启动 MCP 服务
+gradio[mcp]==5.50.0
+
+# gradio 5.50.0 要求 huggingface_hub 低于 2.0
+huggingface_hub>=0.33.5,<2.0
+
+# 需要使用 GPU 时取消注释
+# torch
