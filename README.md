@@ -93,12 +93,12 @@
 
 ## ✨ 项目特色
 
-- ✅ **系统化组织**：33 个章节按难度递进，目录与课程一一对应
-- ✅ **实战导向**：46 个 Jupyter Notebooks + 25 个 Python 脚本
-- ✅ **开箱即用**：配备完整数据集和评估脚本，可直接复现
-- ✅ **前沿技术**：涵盖 LoRA、QLoRA、DeepSpeed 等最新方法
+- ✅ **系统化组织**：57 个章节（主线 54 章 + 3 个扩展专题）覆盖 Hugging Face 全生态
+- ✅ **实战导向**：68 个 Jupyter Notebooks + 50 个 Python 脚本 + 2 个 JS/Web 端侧脚本
+- ✅ **开箱即用**：配备完整数据集、评估脚本与离线自检模式，可直接复现
+- ✅ **前沿技术**：覆盖 TRL（SFT/DPO/GRPO）、Tool Use/smolagents、VLM 多模态、Diffusers、FSDP2、vLLM 与 HF Spaces
 - ✅ **中文友好**：全中文文档和注释，降低学习门槛
-- ✅ **主流生态**：紧跟 Hugging Face 社区最佳实践
+- ✅ **主流生态**：紧跟 Hugging Face 最新官方文档（Transformers v5 / TRL v1.21 / Diffusers v0.44 / Hub v2.8）
 
 ---
 
@@ -162,9 +162,62 @@
 | 32 | Accelerate Advanced | 高级配置 |
 | 33 | Accelerate + DeepSpeed | ZeRO-2/3 优化 |
 
-### 🔧 Others（补充技能）
+### 🌐 06-Hub & Foundation Plus（Hub 与基础进阶）
 
-- **Optuna 超参数搜索**：自动化调参
+| 章节 | 内容 | 核心知识点 |
+|-----|------|-----------|
+| 34 | Hugging Face Hub | `hf` CLI、`hf_hub_download`、`push_to_hub`、Model Card 与缓存管理 |
+| 35 | Custom Tokenizer | 从零训练 BPE / WordPiece 分词器与压缩率评测 |
+| 36 | Trainer Advanced | 继承 `Trainer` 自定义 Loss、`TrainerCallback` 与 `trackio` 实验追踪 |
+
+### 🤖 07-LLM Generation & Agents（大模型生成与智能体）
+
+| 章节 | 内容 | 核心知识点 |
+|-----|------|-----------|
+| 37 | Chat Template | `apply_chat_template`、自定义 Jinja2 模板与 SFT 助手掩码 |
+| 38 | Generation & Streaming | 解码策略（Sampling/Beam/Min-P/Assisted）与 `TextIteratorStreamer` 流式输出 |
+| 39 | Inference Optimization | KV Cache、SDPA/FlashAttention、`torch.compile` 与 Hub `kernels` |
+| 40 | Tool Use & Agents | 原生 Function Calling 与 `smolagents`（`ToolCallingAgent` / `CodeAgent`） |
+
+### 🎓 08-Post-Training (TRL)（后训练与对齐）
+
+| 章节 | 内容 | 核心知识点 |
+|-----|------|-----------|
+| 41 | TRL SFT | `SFTTrainer`、对话数据格式、Packing 与长上下文微调 |
+| 42 | TRL DPO / ORPO | 偏好对齐（LoRA `ref_model=None` 省显存技巧 + `trl.experimental.orpo`） |
+| 43 | TRL GRPO | 强化学习推理训练（DeepSeek-R1 思路、多奖励函数与组内优势） |
+| 44 | LLM Evaluation | `lighteval` 自动化基准评测、自定义中文评测任务与结果对比 |
+
+### 🔬 09-Modern Quantization & Scaling（现代量化与大集群扩展）
+
+| 章节 | 内容 | 核心知识点 |
+|-----|------|-----------|
+| 45 | Modern Quantization | BitsAndBytes、torchao、AWQ、GPTQ、GGUF、FP8 与显存规划器 |
+| 46 | FSDP2 & Parallelism | Accelerate FSDP2 分布式训练、多卡推理与原生张量并行（`DistributedConfig`） |
+
+### 🎨 10-Multimodal & Diffusers（多模态与扩散模型）
+
+| 章节 | 内容 | 核心知识点 |
+|-----|------|-----------|
+| 47 | Vision & Audio | `AutoProcessor`、ViT/DETR/CLIP 视觉任务、Whisper ASR 与 TTS |
+| 48 | VLM Multimodal | `AutoModelForImageTextToText` 图文对话、文档解析与 VLM LoRA 微调 |
+| 49 | Diffusers Basics | 扩散模型架构、文生图/图生图/局部重绘、调度器切换与显存优化 |
+| 50 | Diffusers LoRA | 风格/主体 LoRA 微调、多 LoRA 权重融合与 SDXL/FLUX 实战要点 |
+
+### 🚢 11-Deployment & Spaces（部署与应用）
+
+| 章节 | 内容 | 核心知识点 |
+|-----|------|-----------|
+| 51 | HF Spaces | Gradio 5 应用模板、ZeroGPU、MCP Server Space 与自动化部署 |
+| 52 | Inference API | 无本地 GPU 调用开源模型：`InferenceClient`、OpenAI 兼容路由与 Endpoints |
+| 53 | Serving & vLLM | `transformers serve`、vLLM、TEI 服务化与 OpenAI 并发压测工具 |
+| 54 | Transformers.js | 浏览器 Web Worker（WebGPU/WASM）与 Node.js 纯端侧推理 |
+
+### 🔧 Others（补充技能与扩展专题）
+
+- **01-hyp_tune**：Optuna 自动超参数搜索
+- **02-autotrain**：AutoTrain 停更说明与现代 `trl` CLI（`trl sft/dpo/grpo`）低代码微调指南
+- **03-lerobot_intro**：Hugging Face LeRobot 开源机器人与动作块（Action Chunking）入门
 
 ---
 
@@ -174,33 +227,41 @@
 graph TD
     A[开始学习] --> B[01-Getting Started<br/>基础入门]
     B --> C{选择方向}
-    C -->|任务实战| D[02-NLP Tasks<br/>选择感兴趣的任务]
-    C -->|模型优化| E[03-PEFT<br/>高效微调]
+    C -->|经典任务| D[02-NLP Tasks<br/>9 类 NLP 实战]
+    C -->|高效微调| E[03-PEFT & 04-Kbit<br/>LoRA / QLoRA]
     D --> E
-    E --> F[04-Kbit Training<br/>量化训练]
-    F --> G[05-Distributed Training<br/>分布式训练]
-    G --> H[Others<br/>超参搜索等]
-    H --> I[完成学习 🎉]
+    E --> F[05-Distributed<br/>DP / DDP / DeepSpeed]
+    B --> G[06-Hub & Foundation Plus<br/>Hub / 分词器 / 定制 Trainer]
+    G --> H[07-LLM Generation & Agents<br/>模板 / 加速 / 智能体]
+    H --> I[08-Post-Training TRL<br/>SFT / DPO / GRPO / 评测]
+    I --> J[09-Quant & FSDP2<br/>现代量化 / 多卡扩展]
+    H --> K[10-Multimodal & Diffusers<br/>视觉 / 语音 / VLM / 画图]
+    J --> L[11-Deployment & Spaces<br/>Spaces / API / vLLM / JS]
+    K --> L
+    F --> J
+    L --> M[Others<br/>Optuna / TRL CLI / LeRobot]
+    M --> N[掌握 HF 全生态 🎉]
     
     style A fill:#e1f5e1
     style B fill:#fff4e1
     style D fill:#e1f0ff
     style E fill:#ffe1f0
-    style F fill:#f0e1ff
-    style G fill:#e1ffe1
-    style I fill:#ffd1d1
+    style F fill:#e1ffe1
+    style I fill:#f0e1ff
+    style L fill:#fff0d9
+    style N fill:#ffd1d1
 ```
 
 ### 📝 学习建议
 
-1. **第一阶段**（1-2 周）：完成 `01-Getting Started` 全部 7 个章节，打牢基础
-2. **第二阶段**（2-3 周）：从 `02-NLP Tasks` 中选择 2-3 个感兴趣的任务深入实战
-3. **第三阶段**（1-2 周）：学习 `03-PEFT`，掌握 LoRA 等高效微调方法
-4. **第四阶段**（1 周）：了解 `04-Kbit Training`，学习模型量化
-5. **第五阶段**（1-2 周）：学习 `05-Distributed Training`，掌握多卡训练
-6. **进阶**：根据需要学习 `Others` 中的超参搜索等技能
+1. **第一阶段**（1-2 周）：完成 `01-Getting Started` + `06-Hub & Foundation Plus`，打牢基础与 Hub 工作流
+2. **第二阶段**（2-3 周）：按需从 `02-NLP Tasks` 选修经典任务，并用 `07-LLM Generation & Agents` 掌握现代对话模板、推理加速与 Agent
+3. **第三阶段**（2-3 周）：深入 `03-PEFT`、`04-Kbit Training` 与 `08-Post-Training (TRL)`，打通 LoRA/QLoRA → SFT → DPO → GRPO → 评测闭环
+4. **第四阶段**（1-2 周）：学习 `10-Multimodal & Diffusers`（视觉/语音/VLM/扩散模型）与 `11-Deployment & Spaces`（Spaces/API/vLLM/端侧）
+5. **第五阶段**（1-2 周）：学习 `05-Distributed Training` 与 `09-Modern Quantization & Scaling`（DeepSpeed / FSDP2 / 张量并行）
+6. **扩展**：按兴趣选学 `Others` 中的 Optuna、TRL CLI 低代码微调与 LeRobot 具身智能入门
 
-> 🗺️ 想了解旧章节的升级计划与后续新增内容，请查看 [进化路线图](./ROADMAP.md)。
+> 🗺️ 完整的版本对照、旧章节升级记录与学习检查清单请查看 [进化路线图](./ROADMAP.md)。
 
 ---
 
@@ -305,13 +366,12 @@ jupyter notebook ner.ipynb
 
 ## 📊 项目统计
 
-- 📂 **总章节数**：33 个
-- 📓 **Jupyter Notebooks**：46 个
-- 🐍 **Python 脚本**：25 个
-- 📦 **项目大小**：约 176 MB（不含 `.git`）
-- 🎯 **覆盖任务**：8+ 主流 NLP 任务
-- ⚡ **PEFT 方法**：6+ 种高效微调技术
-- 🗺️ **后续规划**：新增 23 个章节，详见 [ROADMAP.md](./ROADMAP.md)
+- 📂 **总章节数**：57 个（主线 54 章 + 3 个扩展专题，覆盖 12 个模块）
+- 📓 **Jupyter Notebooks**：68 个
+- 🐍 **Python 脚本**：50 个（另含 2 个 Transformers.js 浏览器/Node.js 脚本）
+- 📦 **项目大小**：约 229 MB（不含 `.git`）
+- 🎯 **覆盖领域**：经典 NLP、大模型生成与智能体、TRL 后训练对齐、现代量化与分布式、视觉/语音/VLM 多模态、Diffusers 扩散模型、Spaces/API/vLLM/端侧部署与 LeRobot
+- 🗺️ **升级记录与路线图**：详见 [ROADMAP.md](./ROADMAP.md)（Phase 0–3 已全部完成）
 
 ---
 

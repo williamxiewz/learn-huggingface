@@ -29,9 +29,9 @@
 
 | 标记 | 含义 |
 |-----|------|
-| ✅ 已有 | 内容完整，暂无必须修改的地方 |
-| 🔧 待升级 | 内容可用，但需要适配新版 API 或移除硬编码路径 |
-| 🔧 待修名 | 目录名存在拼写错误，需要重命名 |
+| ✅ 已有 / 已完成 | 内容完整或已完成升级改造 |
+| 🔧 待升级 | 初始盘点时标记需适配新版 API（详见下方 Phase 3 检查清单，现已全部完成） |
+| 🔧 待修名 | 初始盘点时存在拼写错误（`30-distributed data parallel` 已完成重命名） |
 | ⭐⭐⭐ | P0 核心章节，优先完成 |
 | ⭐⭐ | P1 进阶章节 |
 | ⭐ | 可选扩展 |
@@ -257,16 +257,16 @@
 
 **旧章节升级**
 
-- [ ] `03-tokenizer`：补充 `apply_chat_template()`
-- [ ] `05-datasets`：补充 `streaming=True`，注明 `load_script.py` 已弃用
-- [ ] 07、28–30、33、Others/01：`evaluation_strategy` → `eval_strategy`
-- [ ] 07–12、14–22、25–30、33、Others/01：`Trainer` 的 `tokenizer` 参数 → `processing_class`
-- [ ] `01`、`02`、`10`、`15`：替换 v5 中已移除的 Pipeline
-- [ ] 16–22、25–27：手动拼接提示词 → Chat Template
-- [ ] 24–27：移除 `D:/Pretrained_models/...`，补充 `huggingface_hub` 下载示例
-- [ ] 26、27：量化参数迁移到 `BitsAndBytesConfig`
-- [ ] 30–33：移除 `/gemini/code/...` 硬编码路径
-- [ ] `30-distributed data parrallel`：目录重命名为 `30-distributed data parallel`
+- [x] `03-tokenizer`：补充 `apply_chat_template()`
+- [x] `05-datasets`：补充 `streaming=True`，注明 `load_script.py` 已弃用
+- [x] 07、28–30、33、Others/01：`evaluation_strategy` → `eval_strategy`
+- [x] 07–12、14–22、25–30、33、Others/01：`Trainer` 的 `tokenizer` 参数 → `processing_class`
+- [x] `01`、`02`、`10`、`15`：替换 v5 中已移除的 Pipeline
+- [x] 16–22、25–27：手动拼接提示词 → Chat Template
+- [x] 24–27：移除 `D:/Pretrained_models/...`，补充 `huggingface_hub` 下载示例
+- [x] 26、27：量化参数迁移到 `BitsAndBytesConfig`
+- [x] 30–33：移除 `/gemini/code/...` 硬编码路径
+- [x] `30-distributed data parrallel`：目录重命名为 `30-distributed data parallel`
 
 **可选扩展（3 个 ⭐）**
 
