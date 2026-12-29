@@ -1,0 +1,107 @@
+# ============================================================
+# learn-huggingface 依赖清单
+#
+# 适用范围：现有章节 01-33 与 Others/01-hyp_tune（Transformers 4.42.4 基线）
+# 推荐环境：Python 3.10 或 3.11
+#   （gradio 5 需要 3.10+；faiss-cpu 1.7.4 没有 3.12+ 的预编译包）
+#
+# 安装顺序：
+#   1. 先按本文件「三、平台相关依赖」的说明安装 PyTorch
+#   2. 再执行 pip install -r requirements.txt
+#
+# 国内镜像：
+#   pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 一、核心依赖（与 README.md 的推荐版本保持一致）
+# ------------------------------------------------------------
+
+# Hugging Face 核心库
+transformers==4.42.4
+datasets==2.20.0
+evaluate>=0.4.2,<0.5
+peft==0.11.1
+accelerate==0.32.1
+
+# Hub 交互、权重格式与分词
+huggingface_hub>=0.23.2,<1.0     # 1.0 起有不兼容变更，4.42.4 基线请勿升级
+safetensors>=0.4.1
+tokenizers>=0.19,<0.20           # transformers 4.42.4 要求的版本区间
+sentencepiece>=0.1.99            # T5、LLaMA、InternLM 等模型的分词器需要
+protobuf>=3.20                   # 转换 sentencepiece 分词器时需要
+
+# 数据处理与科学计算
+pandas>=2.0,<3.0
+scikit-learn>=1.2
+numpy>=1.23,<2.0                 # torch 2.2.x 基于 NumPy 1.x 编译，请勿升级到 2.x
+scipy>=1.10
+tqdm>=4.65
+
+
+# ------------------------------------------------------------
+# 二、任务相关工具（按章节需要安装）
+# ------------------------------------------------------------
+
+seqeval>=1.2.2                   # 09 命名实体识别：实体级 F1
+nltk>=3.8                        # 10 机器阅读理解：cmrc_eval.py（首次使用需下载 punkt_tab 分词数据）
+faiss-cpu==1.7.4                 # 13 检索式对话：向量检索
+rouge-chinese>=1.0.3             # 15 文本摘要：中文 ROUGE 指标
+jieba>=0.42.1                    # 中文分词，可配合 rouge-chinese 使用
+gradio>=5.0,<6.0                 # 01 快速入门：网页演示
+matplotlib>=3.7                  # 27 4-bit 训练：权重分布可视化
+Pillow>=9.5                      # 02 Pipeline / 06 Evaluate：图像输入与可视化支持
+tensorboard==2.14.0              # 07 及后续章节：训练过程可视化
+setuptools<81                    # tensorboard 2.14 依赖 pkg_resources，新版 setuptools 已将其移除
+optuna>=3.0                      # Others/01-hyp_tune：超参数搜索
+# jupyter                        # 运行 Notebook（使用 VS Code 等自带环境时无需安装）
+
+
+# ------------------------------------------------------------
+# 三、平台相关依赖（默认注释，请按硬件自行安装）
+# ------------------------------------------------------------
+
+# --- PyTorch ---
+# 不同平台的安装命令不同，因此不在此处固定。
+#
+# NVIDIA GPU（以 CUDA 11.8 为例）：
+#   pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cu118
+#
+# Apple Silicon（M 系列芯片，默认安装包已内置 MPS 加速）：
+#   pip install torch==2.2.1
+#   验证：python -c "import torch; print(torch.backends.mps.is_available())"
+#   提示：仓库部分代码写死了 device=0 或 .cuda()，在 Mac 上需改为 device="mps"
+#
+# 仅 CPU（Linux / Windows）：
+#   pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cpu
+#
+# 其他 CUDA 版本请参考：https://pytorch.org/get-started/locally/
+# torch==2.2.1
+
+# --- 量化训练（26、27 章，需要 NVIDIA GPU）---
+# bitsandbytes==0.43.1
+
+# --- DeepSpeed（33 章，建议在 Linux + NVIDIA GPU 环境使用）---
+# deepspeed>=0.14.0
+
+# --- 国内模型下载（24 章的 ModelScope 示例）---
+# modelscope
+
+# --- 自定义模型代码附加依赖（24-27 章 ChatGLM3 / InternLM 使用 trust_remote_code=True 时可能需要）---
+# tiktoken
+# einops
+
+
+# ------------------------------------------------------------
+# 四、路线图新章节依赖（默认注释，详见 ROADMAP.md）
+# ------------------------------------------------------------
+# 注意：这些库的新版本通常要求更高版本的 transformers 与 Python，
+#       与上面的 4.42.4 基线不兼容，请为新章节单独创建虚拟环境。
+
+# trl                            # 41-43 后训练：SFT / DPO / ORPO / GRPO
+# smolagents                     # 40 工具调用与智能体
+# diffusers                      # 49、50 扩散模型推理与 LoRA 微调
+# timm                           # 47 视觉模型骨干网络
+# lighteval                      # 44 大模型自动化评测
+# trackio                        # 36 轻量级实验追踪

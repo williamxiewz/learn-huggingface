@@ -1,0 +1,89 @@
+# ============================================================
+# learn-huggingface 忽略规则
+# 注意：仓库内的教学数据与示例权重（*.arrow、*.csv、*.json、
+#       *.safetensors、*.pdf、*.png）需要纳入版本管理，
+#       请勿在此添加针对这些扩展名的全局规则。
+# ============================================================
+
+# ---------- Python 缓存与构建产物 ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+/build/
+/dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+env/
+.python-version
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- 训练输出与日志 ----------
+ckpts/
+checkpoints/
+checkpoint-*/
+runs/
+logs/
+outputs/
+wandb/
+mlruns/
+.trackio/
+events.out.tfevents.*
+*.log
+
+# 各章节 Notebook 中 output_dir 指定的目录
+/02-NLP Tasks/09-token_classification/models_for_ner/
+/02-NLP Tasks/10-question_answering/models_for_qa/
+/02-NLP Tasks/11-multiple_choice/muliple_choice/
+/02-NLP Tasks/12-sentence_similarity/cross_model/
+/02-NLP Tasks/12-sentence_similarity/dual_model/
+/02-NLP Tasks/14-language_model/causal_lm/
+/02-NLP Tasks/14-language_model/masked_lm/
+/02-NLP Tasks/15-text_summarization/summary/
+/02-NLP Tasks/15-text_summarization/summary_glm/
+/02-NLP Tasks/16-generative_chatbot/chatbot/
+/03-PEFT/*/chatbot/
+/04-Kbit Training/*/chatbot/
+
+# ---------- 模型与数据集缓存 ----------
+.cache/
+.huggingface/
+hf_cache/
+huggingface_cache/
+Pretrained_models/
+# 手动下载或运行示例保存的本地模型与分词器
+/01-Getting Started/03-tokenizer/roberta_tokenizer/
+/01-Getting Started/04-model/model/
+/01-Getting Started/04-model/rbt3/
+/05-Distributed Training/*/model/
+
+# 大体积权重（*.safetensors 含教学示例，不做全局忽略）
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+
+# ---------- 密钥与环境变量 ----------
+.env
+.env.*
+!.env.example
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- IDE 与编辑器 ----------
+.vscode/
+.idea/
+*.swp
+*~

@@ -11,7 +11,7 @@
 
 **系统化学习 Hugging Face Transformers 的完整实战教程**
 
-[快速开始](#-快速开始) • [课程大纲](#-课程大纲) • [学习路线](#-学习路线) • [环境配置](#️-环境配置)
+[快速开始](#-快速开始) • [课程大纲](#-课程大纲) • [学习路线](#-学习路线) • [环境配置](#️-环境配置) • [进化路线图](./ROADMAP.md)
 
 </div>
 
@@ -25,6 +25,7 @@
 - [项目特色](#-项目特色)
 - [课程大纲](#-课程大纲)
 - [学习路线](#-学习路线)
+- [进化路线图](./ROADMAP.md)
 - [环境配置](#️-环境配置)
 - [快速开始](#-快速开始)
 - [项目统计](#-项目统计)
@@ -93,7 +94,7 @@
 ## ✨ 项目特色
 
 - ✅ **系统化组织**：33 个章节按难度递进，目录与课程一一对应
-- ✅ **实战导向**：46 个 Jupyter Notebooks + 24 个 Python 脚本
+- ✅ **实战导向**：46 个 Jupyter Notebooks + 25 个 Python 脚本
 - ✅ **开箱即用**：配备完整数据集和评估脚本，可直接复现
 - ✅ **前沿技术**：涵盖 LoRA、QLoRA、DeepSpeed 等最新方法
 - ✅ **中文友好**：全中文文档和注释，降低学习门槛
@@ -199,13 +200,15 @@ graph TD
 5. **第五阶段**（1-2 周）：学习 `05-Distributed Training`，掌握多卡训练
 6. **进阶**：根据需要学习 `Others` 中的超参搜索等技能
 
+> 🗺️ 想了解旧章节的升级计划与后续新增内容，请查看 [进化路线图](./ROADMAP.md)。
+
 ---
 
 ## 🛠️ 环境配置
 
 ### 系统要求
 
-- **Python**：3.8 或更高版本
+- **Python**：3.8 或更高版本（使用 `requirements.txt` 安装时需 3.10 或 3.11）
 - **CUDA**：11.8 或更高（GPU 训练需要）
 - **内存**：建议 16GB+
 - **显存**：建议 8GB+（量化训练可降低要求）
@@ -226,14 +229,17 @@ graph TD
 ### 安装步骤
 
 ```bash
-# 1. 安装核心依赖
-pip install torch transformers peft datasets accelerate
+# 1. 按硬件平台安装 PyTorch（三选一，完整说明见 requirements.txt）
+# NVIDIA GPU（以 CUDA 11.8 为例，对应上方推荐版本）：
+pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cu118
+# Apple Silicon Mac（内置 MPS 加速）：pip install torch==2.2.1
+# 仅 CPU（Linux / Windows）：pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cpu
 
-# 2. 安装量化训练依赖（可选）
-pip install bitsandbytes
+# 2. 安装其余依赖（需 Python 3.10 或 3.11）
+pip install -r requirements.txt
 
-# 3. 安装其他工具（可选）
-pip install faiss-cpu tensorboard
+# 3. 安装量化训练依赖（可选，需要 NVIDIA GPU）
+pip install bitsandbytes==0.43.1
 
 # 4. 验证安装
 python -c "import torch; import transformers; print(f'PyTorch: {torch.__version__}, Transformers: {transformers.__version__}')"
@@ -242,8 +248,8 @@ python -c "import torch; import transformers; print(f'PyTorch: {torch.__version_
 ### 国内镜像加速（可选）
 
 ```bash
-# 使用清华镜像
-pip install -i https://pypi.tuna.tsinghua.edu.cn/simple torch transformers peft datasets accelerate
+# 使用清华镜像安装其余依赖（PyTorch 仍建议按上方命令从 PyTorch 官方源选择对应 CUDA/CPU 版本）
+pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
 
 # 设置 Hugging Face 镜像
 export HF_ENDPOINT=https://hf-mirror.com
@@ -256,14 +262,16 @@ export HF_ENDPOINT=https://hf-mirror.com
 ### 1️⃣ 克隆仓库
 
 ```bash
-git clone https://github.com/<your-org>/learn-huggingface.git
+git clone https://github.com/williamxiewz/learn-huggingface.git
 cd learn-huggingface
 ```
 
 ### 2️⃣ 安装依赖
 
 ```bash
-pip install torch transformers peft datasets accelerate
+# 先按硬件安装 PyTorch（以 CUDA 11.8 为例；Mac MPS 可直接 pip install torch==2.2.1）
+pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cu118
+pip install -r requirements.txt
 ```
 
 ### 3️⃣ 运行第一个示例
@@ -290,7 +298,7 @@ jupyter notebook classification_demo.ipynb
 **命名实体识别示例**：
 ```bash
 cd "02-NLP Tasks/09-token_classification"
-jupyter notebook ner_demo.ipynb
+jupyter notebook ner.ipynb
 ```
 
 ---
@@ -299,10 +307,11 @@ jupyter notebook ner_demo.ipynb
 
 - 📂 **总章节数**：33 个
 - 📓 **Jupyter Notebooks**：46 个
-- 🐍 **Python 脚本**：24 个
-- 📦 **项目大小**：约 226 MB
+- 🐍 **Python 脚本**：25 个
+- 📦 **项目大小**：约 176 MB（不含 `.git`）
 - 🎯 **覆盖任务**：8+ 主流 NLP 任务
 - ⚡ **PEFT 方法**：6+ 种高效微调技术
+- 🗺️ **后续规划**：新增 23 个章节，详见 [ROADMAP.md](./ROADMAP.md)
 
 ---
 
@@ -363,7 +372,7 @@ pip install torch==2.2.1+cu118 -f https://download.pytorch.org/whl/torch_stable.
 - 感谢 [Hugging Face](https://huggingface.co/) 提供优秀的开源生态
 - 感谢所有贡献者和学习者的支持
 
-如有问题或建议，欢迎通过 [Issue](https://github.com/<your-org>/learn-huggingface/issues) 反馈。
+如有问题或建议，欢迎通过 [Issue](https://github.com/williamxiewz/learn-huggingface/issues) 反馈。
 
 ---
 
