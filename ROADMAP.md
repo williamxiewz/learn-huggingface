@@ -271,8 +271,8 @@
 **可选扩展（3 个 ⭐）**
 
 - [x] `54-transformers_js`：浏览器端推理
-- [ ] `Others/02-autotrain`：零代码微调（动工前重新评估）
-- [ ] `Others/03-lerobot_intro`：机器人入门
+- [x] `Others/02-autotrain`：零代码/低代码微调（AutoTrain 停更说明与 TRL CLI 迁移指南）
+- [x] `Others/03-lerobot_intro`：机器人入门
 
 ---
 

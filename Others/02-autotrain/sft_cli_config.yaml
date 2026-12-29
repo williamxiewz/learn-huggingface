@@ -1,0 +1,69 @@
+# TRL 命令行 SFT + LoRA 配置（参数名按 trl 1.21.0 核对）
+#
+# 检查配置：python generate_trl_cli_cmd.py --config sft_cli_config.yaml --validate
+# 开始训练：trl sft --config sft_cli_config.yaml
+# 临时覆盖：trl sft --config sft_cli_config.yaml --max_steps 5
+#
+# 优先级：命令行参数 > 本文件 > TRL 默认值
+# 不要把 Token 写进本文件。需要登录时，请运行 hf auth login
+
+# ---------- 模型 ----------
+model_name_or_path: Qwen/Qwen2.5-0.5B-Instruct  # Hub 模型名，或本地模型目录
+dtype: bfloat16                                 # 权重精度；CPU 和 Mac 建议改为 float32
+
+# ---------- LoRA ----------
+use_peft: true          # 不开启时，下面的 lora_* 参数全部无效，会变成全量微调
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:    # all-linear 表示所有线性层，自动排除输出层
+  - all-linear
+# load_in_4bit: true    # QLoRA：需要 NVIDIA GPU，并安装 trl[quantization]
+
+# ---------- 数据 ----------
+# 写法一：Hub 数据集，或包含 train.jsonl / test.jsonl 的本地目录
+dataset_name: trl-lib/Capybara
+dataset_train_split: train   # 只能写划分的名字，不支持 train[:200] 这样的切片
+dataset_test_split: test
+
+# 写法二：本地文件、数据切片或混合多个数据集。使用时请删除上面三行
+# datasets:
+#   - path: json
+#     data_files: data/train.jsonl
+#     split: "train[:200]"
+# test_split_size: 0.1       # 开启评估时必填，从数据中划出 10% 作为验证集
+
+max_length: 1024             # 超出的部分会被截断
+packing: false               # 短样本较多时可改为 true，减少 padding
+assistant_only_loss: true    # 只对 assistant 的回答计算损失，仅适用于 messages 等对话数据
+
+# ---------- 训练 ----------
+output_dir: outputs/sft-lora
+num_train_epochs: 1
+# max_steps: 100             # 设置后优先于 num_train_epochs
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4   # 单卡等效批次大小 = 4 × 4 = 16
+learning_rate: 0.0001            # LoRA 常用 1e-4 到 2e-4；全量微调建议约 2e-5
+warmup_steps: 0.05               # 小于 1 时，表示占总步数的比例
+lr_scheduler_type: cosine
+seed: 42
+
+# ---------- 精度 ----------
+# TRL 默认开启 bf16。T4 / V100 请改为 bf16: false、fp16: true；CPU 和 Mac 两项都设为 false
+bf16: true
+fp16: false
+
+# ---------- 评估、日志与保存 ----------
+# 关闭评估或保存时，必须写成带引号的 "no"：YAML 会把不带引号的 no 解析成 false，导致报错
+eval_strategy: "steps"
+eval_steps: 100
+logging_steps: 10
+save_strategy: "steps"
+save_steps: 100
+save_total_limit: 2
+report_to: none              # 可改为 trackio、wandb 或 tensorboard
+
+# ---------- 上传到 Hub（可选）----------
+push_to_hub: false
+# hub_model_id: your-name/your-model
+# hub_private_repo: true
