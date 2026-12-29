@@ -233,7 +233,7 @@
 - [x] `41-trl_sft`：监督微调
 - [x] `42-trl_dpo_orpo`：偏好对齐
 - [x] `43-trl_grpo`：强化学习推理训练
-- [ ] `45-modern_quantization`：现代量化方案
+- [x] `45-modern_quantization`：现代量化方案
 
 **多模态与部署**
 
@@ -248,7 +248,7 @@
 - [x] `36-trainer_advanced`：Trainer 高级定制
 - [x] `39-inference_optimization`：推理优化
 - [x] `44-llm_evaluation`：大模型评测
-- [ ] `46-fsdp2_and_parallelism`：FSDP2 与多卡并行
+- [x] `46-fsdp2_and_parallelism`：FSDP2 与多卡并行
 - [ ] `49-diffusers_basics`：扩散模型推理
 - [ ] `50-diffusers_lora`：扩散模型 LoRA 微调
 - [ ] `53-serving_and_vllm`：模型服务化

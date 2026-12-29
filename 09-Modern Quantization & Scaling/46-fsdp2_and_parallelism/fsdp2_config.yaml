@@ -1,0 +1,47 @@
+# Accelerate FSDP2 配置：单机 2 卡起步，可直接使用
+#
+#   accelerate launch --config_file fsdp2_config.yaml fsdp2_train.py --use-lora
+#
+# 没有多张 GPU 时，可以先检查配置并估算显存：
+#   python fsdp2_train.py --dry-run --config-file fsdp2_config.yaml
+
+compute_environment: LOCAL_MACHINE
+debug: false                # 设为 true 时会检查各进程的张量形状，适合排查卡死问题
+distributed_type: FSDP      # 第 33 章这里是 DEEPSPEED
+
+fsdp_config:
+  # 必须写明 2：accelerate 省略这一项时按 FSDP1 处理
+  fsdp_version: 2
+
+  # 前向计算结束后立即释放完整参数，只保留本卡的分片，最省显存。
+  # 设为 false 可以少一次通信，但显存峰值更高。FSDP2 只接受 true / false
+  fsdp_reshard_after_forward: true
+
+  # 以 Transformer 层为单位分片，层的类名从模型的 _no_split_modules 自动读取
+  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP
+  # 自动识别失败时再手动指定，例如：
+  # fsdp_transformer_layer_cls_to_wrap: Qwen2DecoderLayer
+
+  # 只让 0 号进程读取权重，再分发给其他进程，避免每个进程都在内存中放一份完整模型
+  fsdp_cpu_ram_efficient_loading: true
+
+  # 每张卡各自保存分片，保存和恢复都更快。
+  # 注意：此时 trainer.save_model() 不会写出权重，处理方法见 Notebook 的 Step6
+  fsdp_state_dict_type: SHARDED_STATE_DICT
+
+  # 激活检查点：用计算时间换显存。
+  # 这里设为 true 后，TrainingArguments 中的 activation_checkpointing 必须保持 false，否则会报错
+  fsdp_activation_checkpointing: true
+
+  # 把参数和梯度卸载到内存。速度会明显下降，只在显存实在不够时开启
+  fsdp_offload_params: false
+
+mixed_precision: bf16       # 需要 GPU 支持 bfloat16
+
+num_machines: 1
+num_processes: 2            # 所有机器的 GPU 总数，也可以用命令行参数 --num_processes 覆盖
+machine_rank: 0
+main_training_function: main
+rdzv_backend: static
+same_network: true
+use_cpu: false
