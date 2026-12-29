@@ -1,3 +1,14 @@
+"""
+【弃用警告】自定义 Python 加载脚本（loading script）已被 datasets 库弃用并移除！
+
+- datasets v3 起已不推荐使用加载脚本，v4 及之后的版本（包括 v5）彻底移除了支持，
+  执行 load_dataset("./load_script.py") 会直接报错。
+- 推荐做法：将数据整理为 Parquet / Arrow / JSON 等标准格式，再通过
+  load_dataset("parquet", data_files=...) 或 load_dataset("json", data_files=...) 加载；
+  如需自定义解析逻辑，可使用 Dataset.from_generator(...)，示例见 datasets.ipynb。
+
+本文件仅作为历史写法保留，便于阅读和理解旧项目。
+"""
 import json
 import datasets
 from datasets import DownloadManager, DatasetInfo

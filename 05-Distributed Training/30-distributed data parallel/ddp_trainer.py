@@ -1,3 +1,4 @@
+import os
 # %% [markdown]
 # # 文本分类实例
 
@@ -29,7 +30,7 @@ datasets
 # %%
 import torch
 
-tokenizer = BertTokenizer.from_pretrained("/gemini/code/model")
+tokenizer = BertTokenizer.from_pretrained(os.environ.get("MODEL_NAME_OR_PATH", "hfl/rbt3"))
 
 def process_function(examples):
     tokenized_examples = tokenizer(examples["review"], max_length=128, truncation=True)
@@ -43,7 +44,7 @@ tokenized_datasets
 # ## Step5 创建模型
 
 # %%
-model = BertForSequenceClassification.from_pretrained("/gemini/code/model")
+model = BertForSequenceClassification.from_pretrained(os.environ.get("MODEL_NAME_OR_PATH", "hfl/rbt3"))
 
 # %%
 model.config
@@ -74,7 +75,7 @@ train_args = TrainingArguments(output_dir="./checkpoints",      # 输出文件�
                                per_device_train_batch_size=32,  # 训练时的batch_size
                                per_device_eval_batch_size=128,  # 验证时的batch_size
                                logging_steps=10,                # log 打印的频率
-                               evaluation_strategy="epoch",     # 评估策略
+                               eval_strategy="epoch",     # 评估策略
                                save_strategy="epoch",           # 保存策略
                                save_total_limit=3,              # 最大保存数
                                learning_rate=2e-5,              # 学习率
