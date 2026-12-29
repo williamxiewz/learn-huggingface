@@ -29,9 +29,9 @@
 
 | 标记 | 含义 |
 |-----|------|
-| ✅ 已有 / 已完成 | 内容完整或已完成升级改造 |
-| 🔧 待升级 | 初始盘点时标记需适配新版 API（详见下方 Phase 3 检查清单，现已全部完成） |
-| 🔧 待修名 | 初始盘点时存在拼写错误（`30-distributed data parallel` 已完成重命名） |
+| ✅ 已有 / 已完成 | 原有内容完整，暂无必须修改之处 |
+| ✅ 已升级 | 已完成 Phase 3 新版 API 适配与路径去硬编码改造 |
+| ✅ 已修名 | 目录拼写已修正（`30-distributed data parallel`）并完成升级 |
 | ⭐⭐⭐ | P0 核心章节，优先完成 |
 | ⭐⭐ | P1 进阶章节 |
 | ⭐ | 可选扩展 |
@@ -75,65 +75,65 @@
 
 | 章节目录 | 内容 | 状态 | 升级说明 |
 |---------|------|------|---------|
-| `01-introduction` | 环境配置、快速入门 | 🔧 待升级 | Gradio 示例使用的 `question-answering` Pipeline 已在 v5 中移除，需更换任务 |
-| `02-pipeline` | Pipeline 高层 API | 🔧 待升级 | 替换已移除的 `question-answering` 示例，补充 `text-generation` 对话用法 |
-| `03-tokenizer` | 文本预处理与编码 | 🔧 待升级 | 补充 `apply_chat_template()`，为 `37-chat_template` 做铺垫 |
+| `01-introduction` | 环境配置、快速入门 | ✅ 已升级 | Gradio 示例使用的 `question-answering` Pipeline 已在 v5 中移除，需更换任务 |
+| `02-pipeline` | Pipeline 高层 API | ✅ 已升级 | 替换已移除的 `question-answering` 示例，补充 `text-generation` 对话用法 |
+| `03-tokenizer` | 文本预处理与编码 | ✅ 已升级 | 补充 `apply_chat_template()`，为 `37-chat_template` 做铺垫 |
 | `04-model` | 模型加载与推理 | ✅ 已有 | 可补充 `dtype`、`device_map` 与注意力实现的说明 |
-| `05-datasets` | 数据集加载与处理 | 🔧 待升级 | 补充 `streaming=True` 流式加载；注明 `load_script.py` 方式已被新版 `datasets` 弃用并移除 |
+| `05-datasets` | 数据集加载与处理 | ✅ 已升级 | 补充 `streaming=True` 流式加载；注明 `load_script.py` 方式已被新版 `datasets` 弃用并移除 |
 | `06-evaluate` | 模型评估与指标 | ✅ 已有 | 可补充大模型评测的说明，并指向 `44-llm_evaluation` |
-| `07-trainer` | 训练循环封装 | 🔧 待升级 | 将已弃用的 `evaluation_strategy` 迁移为 `eval_strategy`，`Trainer` 的 `tokenizer` 参数改为 `processing_class` |
+| `07-trainer` | 训练循环封装 | ✅ 已升级 | 将已弃用的 `evaluation_strategy` 迁移为 `eval_strategy`，`Trainer` 的 `tokenizer` 参数改为 `processing_class` |
 
 ### 🎯 02-NLP Tasks（实战任务）
 
 | 章节目录 | 内容 | 状态 | 升级说明 |
 |---------|------|------|---------|
-| `08-transformers_solution` | 解决方案总览 | 🔧 待升级 | `Trainer` 的 `tokenizer` 参数改为 `processing_class` |
-| `09-token_classification` | 命名实体识别（NER） | 🔧 待升级 | 同上 |
-| `10-question_answering` | 机器阅读理解（含滑动窗口） | 🔧 待升级 | 同上；`question-answering` Pipeline 已移除，需改为手动解码答案 |
-| `11-multiple_choice` | 多项选择（C3 数据集） | 🔧 待升级 | `Trainer` 的 `tokenizer` 参数改为 `processing_class` |
-| `12-sentence_similarity` | 文本相似度匹配 | 🔧 待升级 | 同上；可补充 `sentence-transformers` 对比 |
+| `08-transformers_solution` | 解决方案总览 | ✅ 已升级 | `Trainer` 的 `tokenizer` 参数改为 `processing_class` |
+| `09-token_classification` | 命名实体识别（NER） | ✅ 已升级 | 同上 |
+| `10-question_answering` | 机器阅读理解（含滑动窗口） | ✅ 已升级 | 同上；`question-answering` Pipeline 已移除，需改为手动解码答案 |
+| `11-multiple_choice` | 多项选择（C3 数据集） | ✅ 已升级 | `Trainer` 的 `tokenizer` 参数改为 `processing_class` |
+| `12-sentence_similarity` | 文本相似度匹配 | ✅ 已升级 | 同上；可补充 `sentence-transformers` 对比 |
 | `13-retrieval_chatbot` | 检索式对话（FAQ） | ✅ 已有 | 可补充新一代向量模型，并延伸到 RAG |
-| `14-language_model` | 因果/掩码语言模型 | 🔧 待升级 | `Trainer` 的 `tokenizer` 参数改为 `processing_class` |
-| `15-text_summarization` | 文本摘要（T5/GLM） | 🔧 待升级 | 同上；`text2text-generation` Pipeline 已移除，需改用 `model.generate()` |
-| `16-generative_chatbot` | 生成式对话（Alpaca 格式） | 🔧 待升级 | 用标准 Chat Template 替换手动字符串拼接 |
+| `14-language_model` | 因果/掩码语言模型 | ✅ 已升级 | `Trainer` 的 `tokenizer` 参数改为 `processing_class` |
+| `15-text_summarization` | 文本摘要（T5/GLM） | ✅ 已升级 | 同上；`text2text-generation` Pipeline 已移除，需改用 `model.generate()` |
+| `16-generative_chatbot` | 生成式对话（Alpaca 格式） | ✅ 已升级 | 用标准 Chat Template 替换手动字符串拼接 |
 
 ### ⚡ 03-PEFT（参数高效微调）
 
 | 章节目录 | 内容 | 状态 | 升级说明 |
 |---------|------|------|---------|
-| `17-bitfit` | 仅微调偏置项 | 🔧 待升级 | 适配 Chat Template 与 `processing_class` |
-| `18-prompt_tuning` | 软提示学习 | 🔧 待升级 | 同上 |
-| `19-p_tuning` | 连续提示优化 | 🔧 待升级 | 同上 |
-| `20-prefix_tuning` | 前缀调优 | 🔧 待升级 | 同上；需验证与新版 KV Cache 的兼容性 |
-| `21-lora` | 低秩适配（推荐） | 🔧 待升级 | 同上；可补充 `target_modules="all-linear"` 与 DoRA |
-| `22-ia3` | 激活值缩放 | 🔧 待升级 | 适配 Chat Template 与 `processing_class` |
+| `17-bitfit` | 仅微调偏置项 | ✅ 已升级 | 适配 Chat Template 与 `processing_class` |
+| `18-prompt_tuning` | 软提示学习 | ✅ 已升级 | 同上 |
+| `19-p_tuning` | 连续提示优化 | ✅ 已升级 | 同上 |
+| `20-prefix_tuning` | 前缀调优 | ✅ 已升级 | 同上；需验证与新版 KV Cache 的兼容性 |
+| `21-lora` | 低秩适配（推荐） | ✅ 已升级 | 同上；可补充 `target_modules="all-linear"` 与 DoRA |
+| `22-ia3` | 激活值缩放 | ✅ 已升级 | 适配 Chat Template 与 `processing_class` |
 | `23-peft` | 多适配器管理 | ✅ 已有 | 可补充适配器合并与 `push_to_hub` 示例 |
 
 ### 🔬 04-Kbit Training（量化训练）
 
 | 章节目录 | 内容 | 状态 | 升级说明 |
 |---------|------|------|---------|
-| `24-llm_download` | 大模型下载与加载 | 🔧 待升级 | 移除硬编码的 Windows 路径 `D:/Pretrained_models/...`；在现有 ModelScope 示例之外，补充 `huggingface_hub` 下载示例 |
-| `25-16bits_training` | FP16 半精度训练 | 🔧 待升级 | 移除硬编码的 Windows 路径，补充 `huggingface_hub` 下载示例 |
-| `26-8bits_training` | INT8 量化训练 | 🔧 待升级 | 将直传的 `load_in_8bit` 迁移到 `BitsAndBytesConfig`；移除硬编码路径 |
-| `27-4bits_training` | QLoRA 4-bit 训练 | 🔧 待升级 | 将直传的 `load_in_4bit` 及 `bnb_4bit_*` 参数迁移到 `BitsAndBytesConfig`；移除硬编码路径 |
+| `24-llm_download` | 大模型下载与加载 | ✅ 已升级 | 移除硬编码的 Windows 路径 `D:/Pretrained_models/...`；在现有 ModelScope 示例之外，补充 `huggingface_hub` 下载示例 |
+| `25-16bits_training` | FP16 半精度训练 | ✅ 已升级 | 移除硬编码的 Windows 路径，补充 `huggingface_hub` 下载示例 |
+| `26-8bits_training` | INT8 量化训练 | ✅ 已升级 | 将直传的 `load_in_8bit` 迁移到 `BitsAndBytesConfig`；移除硬编码路径 |
+| `27-4bits_training` | QLoRA 4-bit 训练 | ✅ 已升级 | 将直传的 `load_in_4bit` 及 `bnb_4bit_*` 参数迁移到 `BitsAndBytesConfig`；移除硬编码路径 |
 
 ### 🚄 05-Distributed Training（分布式训练）
 
 | 章节目录 | 内容 | 状态 | 升级说明 |
 |---------|------|------|---------|
-| `28-remote ssh` | 远程训练与 DP | 🔧 待升级 | `evaluation_strategy` 改为 `eval_strategy`，`Trainer` 的 `tokenizer` 参数改为 `processing_class` |
-| `29-data parallel` | 数据并行 | 🔧 待升级 | 同上；注明 DP 仅作教学用途，实际训练推荐 DDP |
-| `30-distributed data parrallel` | 分布式数据并行 | 🔧 待修名 | 目录名拼写错误：`parrallel` → `parallel`；移除 `/gemini/code/model` 路径，并迁移 `eval_strategy` 与 `processing_class` |
-| `31-accelerate ddp` | Accelerate 封装 | 🔧 待升级 | 移除硬编码的 `/gemini/code/model` 路径 |
-| `32-accelerate advanced` | Accelerate 高级配置 | 🔧 待升级 | 移除硬编码的模型路径与断点路径 |
-| `33-accelerate_deepspeed` | ZeRO-2/3 优化 | 🔧 待升级 | 移除硬编码的 `/gemini/code/model` 路径；迁移 `eval_strategy` 与 `processing_class` |
+| `28-remote ssh` | 远程训练与 DP | ✅ 已升级 | `evaluation_strategy` 改为 `eval_strategy`，`Trainer` 的 `tokenizer` 参数改为 `processing_class` |
+| `29-data parallel` | 数据并行 | ✅ 已升级 | 同上；注明 DP 仅作教学用途，实际训练推荐 DDP |
+| `30-distributed data parrallel` | 分布式数据并行 | ✅ 已修名 | 目录名拼写错误：`parrallel` → `parallel`；移除 `/gemini/code/model` 路径，并迁移 `eval_strategy` 与 `processing_class` |
+| `31-accelerate ddp` | Accelerate 封装 | ✅ 已升级 | 移除硬编码的 `/gemini/code/model` 路径 |
+| `32-accelerate advanced` | Accelerate 高级配置 | ✅ 已升级 | 移除硬编码的模型路径与断点路径 |
+| `33-accelerate_deepspeed` | ZeRO-2/3 优化 | ✅ 已升级 | 移除硬编码的 `/gemini/code/model` 路径；迁移 `eval_strategy` 与 `processing_class` |
 
 ### 🔧 Others（补充技能）
 
 | 章节目录 | 内容 | 状态 | 升级说明 |
 |---------|------|------|---------|
-| `01-hyp_tune` | Optuna 超参数搜索 | 🔧 待升级 | 迁移 `eval_strategy` 与 `processing_class`；从搜索空间中移除 v5 已不支持的 `adamw_hf` 优化器 |
+| `01-hyp_tune` | Optuna 超参数搜索 | ✅ 已升级 | 迁移 `eval_strategy` 与 `processing_class`；从搜索空间中移除 v5 已不支持的 `adamw_hf` 优化器 |
 
 ---
 

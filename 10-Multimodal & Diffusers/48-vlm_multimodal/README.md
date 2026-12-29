@@ -176,4 +176,4 @@ messages = [
 - [PEFT LoRA 文档](https://huggingface.co/docs/peft/package_reference/lora)
 - [SFTTrainer 官方文档](https://huggingface.co/docs/trl/sft_trainer)
 - [对话模板：第 37 章](../../07-LLM%20Generation%20&%20Agents/37-chat_template/README.md)
-- [TRL SFT：第 41 章](../../08-Post-Training%20(TRL)/41-trl_sft/README.md)
+- [TRL SFT：第 41 章](../../08-Post-Training%20%28TRL%29/41-trl_sft/README.md)
